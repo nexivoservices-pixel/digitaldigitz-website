@@ -51,17 +51,18 @@ const seqs = $$('.seq').map(el => {
   const steps = el.dataset.seq.split(',').map(s => { const [c, t] = s.split(':'); return [c, +t]; });
   const once = el.hasAttribute('data-once');
   const nums = $$('[data-to]', el);
-  let i = 0, timer = 0, live = false, done = false;
+  let i = 0, timer = 0, live = false, done = false, gen = 0;
   const count = c => nums.filter(n => n.dataset.on === c).forEach(n => {
-    const a = +n.dataset.from, b = +n.dataset.to, t0 = performance.now(), d = 1300;
+    const a = +n.dataset.from, b = +n.dataset.to, t0 = performance.now(), d = 1300, g = gen;
     const f = now => {
       const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3);
       n.textContent = fmt(n, a + (b - a) * e);
-      if (k < 1 && live) requestAnimationFrame(f);
+      if (k < 1 && g === gen) requestAnimationFrame(f);
     };
     requestAnimationFrame(f);
   });
   const reset = () => {
+    gen++;
     el.classList.add('rs');
     steps.forEach(([c]) => el.classList.remove(c));
     nums.forEach(n => n.textContent = fmt(n, +n.dataset.from));
@@ -83,7 +84,7 @@ const seqs = $$('.seq').map(el => {
   return {
     el, steps,
     start() { if (RM) { final(); return; } if (live || done) return; live = true; reset(); timer = setTimeout(tick, 250); },
-    stop() { if (!live) return; live = false; clearTimeout(timer); }
+    stop() { if (!live) return; live = false; gen++; clearTimeout(timer); }
   };
 });
 
