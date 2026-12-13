@@ -1,5 +1,5 @@
 /* Hero isometric crossroads */
-.dio{position:relative;width:800px;height:650px;--u:25.98px}
+.dio{position:relative;width:800px;height:580px;--u:25.98px}
 .dio-svg{position:absolute;left:0;top:0;overflow:visible}
 .dl{fill:none;stroke:var(--c);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:14 86;opacity:0;filter:drop-shadow(0 0 4px var(--c));animation:dflow 1.3s linear infinite,dhl 12s linear infinite}
 .dl-ev{--c:#3fe0a0}.dl-pos{--c:#ffb547;animation-delay:0s,3s}.dl-sw{--c:#8a7dff;animation-delay:0s,6s}.dl-nj{--c:#e3161f;animation-delay:0s,9s}
@@ -19,7 +19,12 @@
 .dio-ui{position:absolute;inset:0;pointer-events:none}
 .dio-ui>div{position:absolute}
 .dio-mark{transform:translate(-50%,-100%);animation:bob 3.2s ease-in-out infinite alternate}
-.dio-mark img{height:118px;width:auto;filter:drop-shadow(0 10px 14px rgba(4,16,19,.35))}
+.dio-mark{z-index:3}
+.dio-mark img{position:relative;height:138px;width:auto;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 14px rgba(255,255,255,.9)) drop-shadow(0 0 34px rgba(0,196,204,.95));animation:mglow 2.6s ease-in-out infinite alternate}
+.dio-mark::before{content:"";position:absolute;left:50%;top:52%;width:250px;height:250px;margin:-125px 0 0 -125px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(220,255,255,.62) 26%,rgba(0,196,204,.28) 48%,transparent 70%);animation:halo 2.6s ease-in-out infinite alternate}
+.dio-mark::after{content:"";position:absolute;left:50%;top:100%;width:96px;height:44px;margin-left:-48px;background:linear-gradient(to top,rgba(255,255,255,.75),rgba(255,255,255,0));clip-path:polygon(30% 100%,70% 100%,100% 0,0 0);filter:blur(4px);opacity:.8}
+@keyframes halo{from{transform:scale(.88);opacity:.75}to{transform:scale(1.08);opacity:1}}
+@keyframes mglow{to{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 20px rgba(255,255,255,1)) drop-shadow(0 0 50px rgba(0,196,204,1))}}
 @keyframes bob{to{transform:translate(-50%,calc(-100% - 12px))}}
 .dio-lb{--c:#00c4cc;transform:translate(-50%,-100%);display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#041013;color:#eaf7f8;font:600 14px/1 var(--fb);white-space:nowrap;box-shadow:0 12px 24px -12px rgba(4,16,19,.7);animation:lbh 12s linear infinite}
 .dio-lb i{width:9px;height:9px;border-radius:50%;background:var(--c)}

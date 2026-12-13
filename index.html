@@ -42,10 +42,10 @@
   <div class="wrap hr-in">
     <h1><span>One group.</span> <span>Four businesses.</span></h1>
     <div class="hr-side">
-      <p class="hr-lede">Electric bikes and charging, POS and biometric hardware, a software house and a marketing agency, run from one office in Rawalpindi.</p>
+      <p class="hr-lede">Electric bikes and charging, POS and biometric hardware, a software house and a marketing agency.</p>
       <div class="hr-btns">
         <a class="btn btn-ink" href="#group">See the four businesses</a>
-        <a class="btn btn-line" href="#contact">Contact us</a>
+        <a class="btn btn-wh" href="#contact">Contact us</a>
       </div>
       <dl class="hr-stats">
         <div><dt>$25M+</dt><dd>client revenue generated</dd></div>
@@ -54,7 +54,7 @@
       </dl>
     </div>
     <div class="hr-stage" role="img" aria-label="An isometric crossroads with the DigitalDigitz mark at the centre. On the corners: an EV charging canopy with bikes charging, a shop with a POS terminal printing a receipt, a software office with windows lighting up, and The Ninja Agency's billboard with calls being booked. E-bikes drive along the roads.">
-      <div class="fit" data-w="800" data-min=".56"><div class="dio" id="dio"></div></div>
+      <div class="fit" data-w="800" data-vh="580" data-vo="130" data-min=".5"><div class="dio" id="dio"></div></div>
     </div>
   </div>
 </section>
@@ -81,19 +81,16 @@
           <p class="bc-links"><a href="/electric-bikes-rawalpindi/">Electric bikes</a><a href="/ev-charging-stations/">Charging stations</a><a href="/ev-3s-service-spare-parts/">Service and parts</a></p>
         </div>
         <div class="bc-stage"><div class="fit" data-w="640" data-max="1.18"><div class="bz-scenes">
-            <div class="bz-sc sc-ev seq" data-seq="k1:3200,k2:3400,z:400" role="img" aria-label="EV showroom: the street motorbike, 95 km/h, 150 km range and 140 newton-metres, then the city scooter, 55 km/h and 80 km range.">
-              <div class="ev-show">
-                <img class="ev-a" src="img/motorbike.jpg" alt="">
-                <img class="ev-b" src="img/scooter.jpg" alt="">
-                <p class="ev-name"><span class="ev-a">Street motorbike</span><span class="ev-b">City scooter</span></p>
-              </div>
-              <div class="ev-specs">
+            <div class="bz-sc sc-ev seq" data-seq="k1:3600,k2:3800,z:300" role="img" aria-label="EV showroom: the street motorbike bursts out of its stand, 95 km/h, 150 km range and 140 newton-metres, then the city scooter, 55 km/h and 80 km range.">
+              <div class="ev-card"></div>
+              <img class="ev-img ev-a" src="img/motorbike-cut.png" alt="">
+              <img class="ev-img ev-b" src="img/scooter-cut.png" alt="">
+              <div class="ev-row">
+                <div class="ev-nm"><b><span class="ev-a">Street motorbike</span><span class="ev-b">City scooter</span></b><small><span class="ev-pl-ic"></span>Charges overnight at home</small></div>
                 <div class="ev-g g1"><span>Top speed</span><b><em class="ev-a">95</em><em class="ev-b">55</em> km/h</b><i></i></div>
                 <div class="ev-g g2"><span>Range</span><b><em class="ev-a">150</em><em class="ev-b">80</em> km</b><i></i></div>
                 <div class="ev-g g3"><span>Torque</span><b><em class="ev-a">140</em><em class="ev-b">75</em> N·m</b><i></i></div>
-                <div class="ev-plug"><span class="ev-pl-ic"></span><div><b>Charges overnight at home</b><i class="ev-pbar"><u></u></i></div></div>
               </div>
-              <div class="ev-3s"><span>After you buy</span><b>Sales</b><b>Service</b><b>Spare parts</b></div>
             </div>
         </div></div></div>
       </article>
@@ -143,18 +140,30 @@
           <p class="bc-links"><a href="/software-house-rawalpindi/">Software house</a><a href="/erp-software/">ERP software</a></p>
         </div>
         <div class="bc-stage"><div class="fit" data-w="640" data-max="1.18"><div class="bz-scenes">
-            <div class="bz-sc sc-sw seq" data-seq="k1:900,k2:900,k3:900,k4:1100,k5:2600,z:400" role="img" aria-label="Code that connects an order to 1-Link payments, FBR e-invoicing, SMS alerts and a fingerprint reader; each link turns green and the build goes live.">
-              <div class="sw-ed">
-                <div class="sw-bar"><i></i><i></i><i></i><span>order.js</span></div>
-                <pre class="sw-code"><code><span class="l l1"><u>1</u><b>pay</b>.charge({ via: <s>"1-Link"</s>, pkr: <em>2450</em> })</span><span class="l l2"><u>2</u><b>fbr</b>.invoice(order).submit()</span><span class="l l3"><u>3</u><b>sms</b>.send(order.phone, <s>"Order confirmed"</s>)</span><span class="l l4"><u>4</u><b>devices</b>.sync(<s>"fingerprint-reader"</s>)</span><span class="l l5"><u>5</u><i>// all four connected</i></span></code></pre>
+            <div class="bz-sc sc-sw2 seq" data-seq="k1:1700,k2:1300,k3:900,k4:800,k5:800,k6:2800,z:400" role="img" aria-label="A customer pays for an order in a mobile app. The business dashboard updates: orders and revenue go up, and an activity list shows the payment received through 1-Link, the tax invoice sent to FBR, an SMS sent to the customer and stock updated.">
+              <div class="s2-ph">
+                <div class="s2-ph-top"><b>Your store app</b><small>Order 2041</small></div>
+                <ul class="s2-items"><li><span>Chicken karahi</span><b>1,650</b></li><li><span>Naan ×4</span><b>200</b></li><li><span>Mint margarita ×2</span><b>600</b></li></ul>
+                <p class="s2-tot"><span>Total</span><b>Rs 2,450</b></p>
+                <div class="s2-pay"><span class="s2-btn">Pay Rs 2,450</span><span class="s2-tap"></span></div>
+                <div class="s2-done"><span class="tick"></span><b>Order confirmed</b><small>Rider assigned</small></div>
               </div>
-              <ul class="sw-int">
-                <li class="i1"><span>1-Link payments</span><b>Connected</b></li>
-                <li class="i2"><span>FBR e-invoicing</span><b>Connected</b></li>
-                <li class="i3"><span>SMS alerts</span><b>Connected</b></li>
-                <li class="i4"><span>Biometric devices</span><b>Connected</b></li>
+              <svg class="s2-wire" viewBox="0 0 80 120" aria-hidden="true"><path class="s2-w0" d="M0 96 C40 96 40 30 80 30"/><path class="s2-w1" pathLength="100" d="M0 96 C40 96 40 30 80 30"/></svg>
+              <div class="s2-dash">
+                <div class="s2-bar"><i></i><i></i><i></i><span>Business dashboard</span></div>
+                <div class="s2-kpis">
+                  <div><small>Orders today</small><b><span data-to="129" data-from="128" data-on="k3">128</span></b></div>
+                  <div><small>Revenue today</small><b><span data-to="314850" data-from="312400" data-on="k3" data-pre="Rs ">Rs 312,400</span></b></div>
+                </div>
+                <div class="s2-chart"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:66%"></i><i style="--h:58%"></i><i style="--h:74%"></i><i class="s2-now" style="--h:84%"></i></div>
+              </div>
+              <ul class="s2-feed">
+                <li class="f1"><span class="s2-ic" style="--c:var(--ev)"></span>Payment received through 1-Link</li>
+                <li class="f2"><span class="s2-ic" style="--c:var(--pos)"></span>Tax invoice sent to FBR</li>
+                <li class="f3"><span class="s2-ic" style="--c:var(--teal)"></span>SMS confirmation sent to the customer</li>
+                <li class="f4"><span class="s2-ic" style="--c:var(--sw)"></span>Kitchen and stock updated</li>
               </ul>
-              <div class="sw-dep"><span class="sw-d1">Deploying to the cloud</span><span class="sw-d2">Live</span><i><u></u></i></div>
+              <p class="note sc-note">Sample order</p>
             </div>
         </div></div></div>
       </article>
@@ -167,24 +176,33 @@
           <p class="bc-links"><a href="/digital-marketing-agency/">Digital marketing</a></p>
         </div>
         <div class="bc-stage"><div class="fit" data-w="640" data-max="1.18"><div class="bz-scenes">
-            <div class="bz-sc sc-nj seq" data-seq="k1:1600,k2:900,k3:900,k4:2600,z:400" role="img" aria-label="An ad dashboard counts up spend, leads and booked calls while a results line draws and new strategy calls drop into the week's calendar.">
-                            <div class="nj-kpis">
-                <div><small>Ad spend</small><b><span data-to="18240" data-from="0" data-on="k1" data-pre="$">$0</span></b></div>
-                <div><small>Leads</small><b><span data-to="426" data-from="0" data-on="k1">0</span></b></div>
-                <div><small>Booked calls</small><b><span data-to="61" data-from="0" data-on="k1">0</span></b></div>
-              </div>
-              <div class="nj-chart">
-                <small>Booked calls, last 8 weeks</small>
-                <svg viewBox="0 0 360 150" preserveAspectRatio="none" aria-hidden="true"><path class="nj-area" d="M0 130 L50 118 L100 122 L150 96 L200 88 L250 64 L300 52 L360 24 L360 150 L0 150Z"/><path class="nj-line" pathLength="100" d="M0 130 L50 118 L100 122 L150 96 L200 88 L250 64 L300 52 L360 24"/></svg>
-              </div>
-              <div class="nj-cal">
-                <small>This week</small>
-                <div class="nj-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
-                <div class="nj-slots">
-                  <b class="s1" style="--x:0;--y:0"><i>10:00</i>Call</b>
-                  <b class="s2" style="--x:2;--y:1"><i>14:30</i>Call</b>
-                  <b class="s3" style="--x:4;--y:2"><i>11:00</i>Call</b>
+            <div class="bz-sc sc-nj2 seq" data-seq="k1:1400,k2:1100,k3:1300,k4:1100,k5:2800,z:400" role="img" aria-label="An Instagram ad offering a free strategy call is tapped, the visitor fills in a booking page, and a strategy call drops into the calendar. Below, the funnel counts people reached, leads and booked calls.">
+              <div class="n2-row">
+                <div class="n2-card n2-ad">
+                  <p class="n2-lbl">1. The ad</p>
+                  <div class="n2-sp"><img src="img/logos-c/instagram.svg" alt="" width="16" height="16"><b>Your coaching brand</b><small>Sponsored</small></div>
+                  <div class="n2-cre"><b>Free strategy call</b><span>Find out how to fill your calendar</span></div>
+                  <div class="n2-cta">Book now<span class="n2-tap"></span></div>
                 </div>
+                <div class="n2-card n2-page">
+                  <p class="n2-lbl">2. The booking page</p>
+                  <div class="n2-url">yourbrand.com/call</div>
+                  <b class="n2-h">Grow your coaching business</b>
+                  <div class="n2-f"><small>Name</small><span class="n2-in n2-in1"><em>Sarah M.</em></span></div>
+                  <div class="n2-f"><small>Best time</small><span class="n2-in n2-in2"><em>Thursday morning</em></span></div>
+                  <span class="n2-go">Book my call</span>
+                </div>
+                <div class="n2-card n2-cal">
+                  <p class="n2-lbl">3. The call</p>
+                  <div class="n2-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+                  <div class="n2-grid"><b class="n2-slot">11:00<br>Strategy call</b></div>
+                  <div class="n2-toast">Call booked</div>
+                </div>
+              </div>
+              <div class="n2-funnel">
+                <div class="n2-st n2-s1"><span>People reached</span><i><u></u></i><b><span data-to="18240" data-from="0" data-on="k1">0</span></b></div>
+                <div class="n2-st n2-s2"><span>Leads</span><i><u></u></i><b><span data-to="426" data-from="0" data-on="k3">0</span></b></div>
+                <div class="n2-st n2-s3"><span>Booked calls</span><i><u></u></i><b><span data-to="61" data-from="0" data-on="k5">0</span></b></div>
               </div>
               <p class="note sc-note">Sample figures</p>
             </div>
@@ -215,11 +233,12 @@
       </dl>
     </div>
     <div class="nm-cube-wrap" aria-hidden="true">
+      <div class="nm-orbit"><i style="--c:var(--ev);--a:0deg"></i><i style="--c:var(--pos);--a:90deg"></i><i style="--c:var(--sw);--a:180deg"></i><i style="--c:var(--nj);--a:270deg"></i></div>
       <div class="nm-cube">
-        <div class="f f1" style="--c:var(--ev)"><span class="fi fi-ev"></span><b>EV bikes &amp; charging</b></div>
-        <div class="f f2" style="--c:var(--pos)"><span class="fi fi-pos"></span><b>POS &amp; biometrics</b></div>
-        <div class="f f3" style="--c:var(--sw)"><span class="fi fi-sw"></span><b>Software house</b></div>
-        <div class="f f4" style="--c:var(--nj)"><span class="fi fi-nj"></span><b>The Ninja Agency</b></div>
+        <div class="f f1" style="--c:var(--ev)"><span class="fv fv-ev"><i></i></span><span class="fi fi-ev"></span><b>EV bikes &amp; charging</b></div>
+        <div class="f f2" style="--c:var(--pos)"><span class="fv fv-pos"><i></i><i></i><i></i><b></b></span><span class="fi fi-pos"></span><b>POS &amp; biometrics</b></div>
+        <div class="f f3" style="--c:var(--sw)"><span class="fv fv-sw"><i></i><i></i><i></i><i></i></span><span class="fi fi-sw"></span><b>Software house</b></div>
+        <div class="f f4" style="--c:var(--nj)"><span class="fv fv-nj"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="fi fi-nj"></span><b>The Ninja Agency</b></div>
         <div class="f f5"><img src="img/mark.svg" alt=""></div>
         <div class="f f6"><img src="img/mark.svg" alt=""></div>
       </div>
@@ -255,15 +274,21 @@
         <div class="wk-burst" aria-hidden="true"></div>
         <div class="wk-txt">
           <h3>Enterprise ERP</h3>
-          <p>Powered by VATWizERP®: VAT compliant, FBR integrated, for housing authorities and enterprises where every acre and rupee is audited.</p>
+          <p>Powered by VATWizERP®: VAT compliant and FBR integrated, for housing authorities and enterprises.</p>
           <dl class="wk-stats"><div><dt>55</dt><dd>modules</dd></div><div><dt>250+</dt><dd>features</dd></div><div><dt>500+</dt><dd>reports</dd></div><div><dt>10+</dt><dd>live dashboards</dd></div></dl>
         </div>
-        <div class="fit" data-w="460">
-          <div class="erp seq" data-seq="k1:900,k2:900,k3:900,k4:900,k5:2800,z:400" role="img" aria-label="ERP land module: the flow moves from Mouza records to award, claim, verification and payment while plots on the map fill as land is acquired.">
+        <div class="fit" data-w="460" data-max=".82">
+          <div class="erp seq" data-seq="k1:1000,k2:1100,k3:1200,k4:1000,k5:3000,z:400" role="img" aria-label="ERP land module: a survey line sweeps the plot map while plots are acquired step by step, Khasra 214 is selected, CNIC, thumb scan and witnesses are verified, and a payment of 4.2 million rupees is released by IBFT.">
             <div class="erp-top"><b>Land management</b><span>Sector C, Phase 2</span></div>
             <ol class="erp-flow"><li>Mouza records</li><li>Award</li><li>Claim</li><li>Verification</li><li>Payment</li></ol>
-            <div class="erp-map"></div>
-            <div class="erp-foot"><span><b><span data-to="214" data-from="96" data-on="k5">96</span></b> kanal acquired</span><span><b><span data-to="38" data-from="12" data-on="k5">12</span></b> payments released</span></div>
+            <div class="erp-body">
+              <div class="erp-mapw"><div class="erp-map" id="erp-map"></div><span class="erp-scan"></span></div>
+              <div class="erp-side">
+                <div class="erp-ver"><small>Verification</small><p class="v1">CNIC</p><p class="v2">Thumb scan</p><p class="v3">Witnesses</p></div>
+                <div class="erp-payc"><small>Payment by IBFT</small><b>Rs 4,200,000</b><em class="erp-st">Released</em></div>
+              </div>
+            </div>
+            <div class="erp-foot"><span><b><span data-to="214" data-from="96" data-on="k5">96</span></b> kanal acquired</span><span><b><span data-to="38" data-from="12" data-on="k5">12</span></b> payments released</span><span class="erp-sms">SMS sent to owner</span></div>
           </div>
         </div>
         <p class="note">Sample data</p>
@@ -474,8 +499,8 @@
       <div><b>Talk to us</b><a href="tel:+923055783333">+92 305 5783333</a><a href="tel:+92515783333">+92 51 5783333</a><a href="mailto:info@digitaldigitz.com">info@digitaldigitz.com</a></div>
     </nav>
   </div>
-  <p class="ft-word" aria-hidden="true">DIGITALDIGITZ</p>
   <p class="wrap ft-legal">© 2026 DigitalDigitz (Pvt) Limited. VATWizERP® is a registered mark of its owner.</p>
+  <p class="ft-word" aria-hidden="true">DIGITALDIGITZ</p>
 </footer>
 
 <script src="js/dio.js"></script>

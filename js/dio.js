@@ -2,7 +2,7 @@
 (() => {
 const host = document.getElementById('dio');
 if (!host) return;
-const S = 30, C = .8660254, N = .5, OX = 400, OY = 196, W = 800, H = 650;
+const S = 30, C = .8660254, N = .5, OX = 400, OY = 128, W = 800, H = 580;
 const P = (x, y, z = 0) => [OX + (x - y) * C * S, OY + (x + y) * N * S - z * S];
 const pts = a => a.map(p => P(...p).map(v => v.toFixed(1)).join(',')).join(' ');
 const poly = (a, f, extra = '') => `<polygon points="${pts(a)}" fill="${f}" ${extra}/>`;
@@ -119,7 +119,7 @@ let o = `<div class="dio-bb" style="left:${bX.toFixed(1)}px;top:${bY.toFixed(1)}
 /* shop sign on the facade */
 const [sX, sY] = P(9.5, 12.12, 2.15);
 o += `<div class="dio-sign" style="left:${sX.toFixed(1)}px;top:${sY.toFixed(1)}px;width:${3 * S}px;height:${.42 * S}px">Open: card, tap, QR</div>`;
-o += at(7, 7, 1.5, '<img src="img/mark.svg" alt="">', 'dio-mark');
+o += at(7, 7, 2.3, '<img src="img/mark.svg" alt="">', 'dio-mark');
 o += at(3, 3, 5.9, '<i style="--c:var(--sw)"></i>Software house', 'dio-lb lb-sw');
 o += at(10.2, 2, 6, '<i style="--c:var(--nj)"></i>The Ninja Agency', 'dio-lb lb-nj');
 o += at(2.8, 10.4, 3.9, '<i style="--c:var(--ev)"></i>EV bikes &amp; charging', 'dio-lb lb-ev');

@@ -16,7 +16,8 @@ function fit() {
   fits.forEach(f => {
     const w = +f.dataset.w, p = f.parentElement, cs = getComputedStyle(p);
     const avail = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    const z = Math.max(+(f.dataset.min || 0), Math.min(+(f.dataset.max || 1), avail / w));
+    const zh = f.dataset.vh && innerWidth > 1060 ? (innerHeight - +(f.dataset.vo || 140)) / +f.dataset.vh : 9;
+    const z = Math.max(+(f.dataset.min || 0), Math.min(+(f.dataset.max || 1), avail / w, zh));
     f.style.width = w + 'px';
     f.style.zoom = z;
     f.style.marginLeft = w * z > avail ? ((avail - w * z) / 2 / z) + 'px' : '';
@@ -24,22 +25,24 @@ function fit() {
 }
 const fitRO = new ResizeObserver(fit);
 fits.forEach(f => fitRO.observe(f.parentElement));
+addEventListener('resize', fit);
 fit();
 
 /* Platform strip */
 const L1 = [['meta','Meta'],['instagram','Instagram'],['facebook','Facebook'],['googleads','Google Ads'],['youtube','YouTube'],['google','Google'],['whatsapp','WhatsApp'],['calendly','Calendly']];
 const L2 = [['android','Android'],['apple','iOS'],['linux','Linux'],['kubernetes','Kubernetes'],['visa','Visa'],['mastercard','Mastercard'],['whatsapp','WhatsApp Business']];
-const pill = ([k, n]) => `<span class="tl-i"><img src="img/logos/${k}.svg" alt="" width="22" height="22">${n}</span>`;
+const pill = ([k, n]) => `<span class="tl-i"><img src="img/logos-c/${k}.svg" alt="" height="24">${n}</span>`;
 [['#tl-a', L1], ['#tl-b', L2]].forEach(([id, list]) => {
   const set = list.concat(list).map(pill).join('');
   $(id).innerHTML = set + `<span style="display:contents" aria-hidden="true">${set}</span>`;
 });
 
-/* ERP plot map */
-$('.erp-map').innerHTML = Array.from({ length: 48 }, (_, k) => {
-  const h = (k * 37 + 11) % 100;
-  const c = h < 30 ? 'pre' : h < 68 ? 'a' : '';
-  return `<i class="${c}" style="--d:${(k % 12) * 40 + Math.floor(k / 12) * 60}"></i>`;
+/* ERP plot map: plots are acquired step by step; one plot is selected and labelled */
+$('#erp-map').innerHTML = Array.from({ length: 60 }, (_, k) => {
+  const h = (k * 37 + 11) % 100, col = k % 10, row = Math.floor(k / 10);
+  if (k === 23) return `<i class="sel s2" style="--d:0"><span class="erp-pin"><b>Khasra 214</b><small>12 kanal 6 marla</small></span></i>`;
+  const c = h < 26 ? 'pre' : h < 74 ? 's' + (1 + Math.min(4, Math.floor(col / 2))) : '';
+  return `<i class="${c}" style="--d:${row * 70 + (col % 2) * 60}"></i>`;
 }).join('');
 
 /* Step runner: adds the classes in data-seq one by one, then loops */
