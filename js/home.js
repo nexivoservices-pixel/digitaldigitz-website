@@ -117,10 +117,14 @@ function setAct(n) {
   bc.style.setProperty('--cf', chFg[n]);
   sync();
 }
+let engaged = false;
 function chScroll() {
   if (!pinned) return;
-  const total = bc.offsetHeight - innerHeight;
-  const p = Math.min(1, Math.max(0, -bc.getBoundingClientRect().top / total));
+  const total = bc.offsetHeight - innerHeight, top = bc.getBoundingClientRect().top;
+  const p = Math.min(1, Math.max(0, -top / total));
+  const now = top <= 1 && top > -total;
+  if (now && !engaged) { act = -1; }   /* the chapters just locked into place: start the scene fresh */
+  engaged = now;
   setAct(Math.min(3, Math.floor(p * 4)));
   navB.forEach((b, k) => b.style.setProperty('--p', Math.min(1, Math.max(0, p * 4 - k)).toFixed(3)));
 }
